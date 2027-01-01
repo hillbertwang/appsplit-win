@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  powershell-tests:
+    name: PowerShell tests (pwsh 7 + Windows PowerShell 5.1)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run network-split regression tests under pwsh 7
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $failed = @()
+          Get-ChildItem .\network-split\tests\Test-*.ps1 | ForEach-Object {
+            Write-Host ("==> pwsh " + $_.Name)
+            & pwsh -NoProfile -ExecutionPolicy Bypass -File $_.FullName
+            if ($LASTEXITCODE -ne 0) { $failed += $_.Name }
+          }
+          if ($failed.Count -gt 0) { throw ("Failed under pwsh: " + ($failed -join ', ')) }
+
+      - name: Run network-split regression tests under Windows PowerShell 5.1
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $failed = @()
+          Get-ChildItem .\network-split\tests\Test-*.ps1 | ForEach-Object {
+            Write-Host ("==> powershell.exe " + $_.Name)
+            & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $_.FullName
+            if ($LASTEXITCODE -ne 0) { $failed += $_.Name }
+          }
+          if ($failed.Count -gt 0) { throw ("Failed under powershell.exe: " + ($failed -join ', ')) }
+
+  python-tests:
+    name: Python unit tests (offline)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run unit tests
+        run: python -m unittest discover -s .\network-split\tests -p "test_*.py" -v
+
+  traffic-widget:
+    name: TrafficWidget build + tests (.NET 10)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build, publish and run TrafficWidget unit tests
+        shell: pwsh
+        run: pwsh -NoProfile -File .\traffic-widget\Build-TrafficWidget.ps1

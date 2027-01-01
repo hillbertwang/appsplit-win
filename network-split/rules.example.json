@@ -1,0 +1,10 @@
+{
+  "comment": "Optional local Wi-Fi routing extensions loaded by prepare.py when saved as rules.local.json (ignored by git).",
+  "wifi_domain": [
+    "example-blog.example.org"
+  ],
+  "wifi_domain_suffix": [
+    "example-service.example.net"
+  ],
+  "wifi_process_path_regex": []
+}

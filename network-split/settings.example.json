@@ -1,0 +1,15 @@
+{
+  "wiredIndex": 10,
+  "wifiIndex": 11,
+  "wiredAlias": "以太网",
+  "wifiAlias": "WLAN",
+  "wiredIPv4": "192.168.50.10",
+  "wifiIPv4": "10.0.10.20",
+  "wiredGuid": "{11111111-2222-3333-4444-555555555555}",
+  "wifiGuid": "{AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE}",
+  "wiredDns": "192.168.50.1",
+  "appPaths": [],
+  "protectedDirs": [],
+  "engineSha256": "",
+  "maxTrialMinutes": 10
+}

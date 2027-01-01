@@ -1,0 +1,160 @@
+<Window x:Class="TrafficWidget.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="双网卡流量悬浮窗"
+        Width="220"
+        Height="72"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Topmost="True"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display">
+    <Border x:Name="RootCard"
+            CornerRadius="11"
+            BorderBrush="#3D3D45"
+            BorderThickness="1"
+            Padding="8,5,9,5"
+            Cursor="SizeAll"
+            MouseLeftButtonDown="RootCard_MouseLeftButtonDown"
+            MouseLeftButtonUp="RootCard_MouseLeftButtonUp"
+            MouseEnter="Window_MouseEnter"
+            MouseLeave="Window_MouseLeave">
+        <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#F2242429" Offset="0.0"/>
+                <GradientStop Color="#EE18181C" Offset="1.0"/>
+            </LinearGradientBrush>
+        </Border.Background>
+        <Border.ContextMenu>
+            <ContextMenu x:Name="WidgetContextMenu" Opened="WidgetContextMenu_Opened" Closed="WidgetContextMenu_Closed">
+                <MenuItem x:Name="MenuPinExpanded" Header="固定展开详细面板" IsCheckable="True" Click="MenuPinExpanded_Click"/>
+                <MenuItem x:Name="MenuTopmost" Header="窗口置顶" IsCheckable="True" Click="MenuTopmost_Click"/>
+                <MenuItem x:Name="MenuHideFullscreen" Header="全屏时自动隐藏" IsCheckable="True" Click="MenuHideFullscreen_Click"/>
+                <MenuItem x:Name="MenuSnapEdge" Header="拖动自动贴边" IsCheckable="True" Click="MenuSnapEdge_Click"/>
+                <MenuItem x:Name="MenuAutoHideEdge" Header="贴边自动隐藏" IsCheckable="True" Click="MenuAutoHideEdge_Click"/>
+                <MenuItem Header="窗口透明度">
+                    <MenuItem Header="55%" Tag="0.55" Click="MenuOpacity_Click"/>
+                    <MenuItem Header="70%" Tag="0.70" Click="MenuOpacity_Click"/>
+                    <MenuItem Header="85%" Tag="0.85" Click="MenuOpacity_Click"/>
+                    <MenuItem Header="92%（默认）" Tag="0.92" Click="MenuOpacity_Click"/>
+                    <MenuItem Header="100%（不透明）" Tag="1.00" Click="MenuOpacity_Click"/>
+                </MenuItem>
+                <Separator/>
+                <MenuItem Header="重置位置到主屏右下角" Click="MenuResetPosition_Click"/>
+                <MenuItem Header="退出悬浮窗" Click="MenuExit_Click"/>
+            </ContextMenu>
+        </Border.ContextMenu>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="20"/>
+                <RowDefinition Height="1"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="20"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="1"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Header Row: [blank] | Windows Ethernet Icon (Wired) | Windows Wi-Fi Icon (Hotspot) -->
+            <StackPanel Grid.Row="0" Grid.Column="1"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        ToolTip="{Binding WiredStateTooltip}">
+                <TextBlock Text="&#xE839;"
+                           FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                           FontSize="12.5"
+                           Foreground="#E4E4E7"
+                           VerticalAlignment="Center"/>
+                <Ellipse Width="5.5" Height="5.5"
+                         Fill="{Binding WiredDotBrush}"
+                         Margin="4.5,0,0,0"
+                         VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="0" Grid.Column="3"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        ToolTip="{Binding WifiStateTooltip}">
+                <TextBlock Text="&#xE701;"
+                           FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                           FontSize="12.5"
+                           Foreground="#E4E4E7"
+                           VerticalAlignment="Center"/>
+                <Ellipse Width="5.5" Height="5.5"
+                         Fill="{Binding WifiDotBrush}"
+                         Margin="4.5,0,0,0"
+                         VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <!-- Hairline warm-neutral dividers -->
+            <Rectangle Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="4" Fill="#2E2E36"/>
+            <Rectangle Grid.Row="0" Grid.RowSpan="4" Grid.Column="2" Fill="#2E2E36" Margin="0,2"/>
+
+            <!-- Row 2: Upload (P2 Vivid Amber-Orange Arrow #F59E00) -->
+            <Canvas Grid.Row="2" Grid.Column="0" Width="12" Height="13" VerticalAlignment="Center" HorizontalAlignment="Center" ToolTip="上传速度">
+                <Path Data="M 6,11.5 L 6,2.2 M 2.1,5.9 L 6,2.0 L 9.9,5.9"
+                      Stroke="#F59E00"
+                      StrokeThickness="2.15"
+                      StrokeStartLineCap="Round"
+                      StrokeEndLineCap="Round"
+                      StrokeLineJoin="Round"/>
+            </Canvas>
+            <TextBlock Grid.Row="2" Grid.Column="1"
+                       Text="{Binding WiredUpText}"
+                       Foreground="#F4F4F5"
+                       FontFamily="Consolas, Segoe UI"
+                       FontSize="11.5"
+                       FontWeight="SemiBold"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       ToolTip="{Binding WiredStateTooltip}"/>
+            <TextBlock Grid.Row="2" Grid.Column="3"
+                       Text="{Binding WifiUpText}"
+                       Foreground="#F4F4F5"
+                       FontFamily="Consolas, Segoe UI"
+                       FontSize="11.5"
+                       FontWeight="SemiBold"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       ToolTip="{Binding WifiStateTooltip}"/>
+
+            <!-- Row 3: Download (P2 Leaf-Green Arrow #6AB818) -->
+            <Canvas Grid.Row="3" Grid.Column="0" Width="12" Height="13" VerticalAlignment="Center" HorizontalAlignment="Center" ToolTip="下载速度">
+                <Path Data="M 6,1.5 L 6,10.8 M 2.1,7.1 L 6,11.0 L 9.9,7.1"
+                      Stroke="#6AB818"
+                      StrokeThickness="2.15"
+                      StrokeStartLineCap="Round"
+                      StrokeEndLineCap="Round"
+                      StrokeLineJoin="Round"/>
+            </Canvas>
+            <TextBlock Grid.Row="3" Grid.Column="1"
+                       Text="{Binding WiredDownText}"
+                       Foreground="#F4F4F5"
+                       FontFamily="Consolas, Segoe UI"
+                       FontSize="11.5"
+                       FontWeight="SemiBold"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       ToolTip="{Binding WiredStateTooltip}"/>
+            <TextBlock Grid.Row="3" Grid.Column="3"
+                       Text="{Binding WifiDownText}"
+                       Foreground="#F4F4F5"
+                       FontFamily="Consolas, Segoe UI"
+                       FontSize="11.5"
+                       FontWeight="SemiBold"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       ToolTip="{Binding WifiStateTooltip}"/>
+        </Grid>
+    </Border>
+</Window>

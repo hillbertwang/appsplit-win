@@ -1,0 +1,56 @@
+AppSplit for Windows (appsplit-win)
+Copyright 2026 appsplit-win contributors
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+-------------------------------------------------------------------------------
+Third-party components and notices
+-------------------------------------------------------------------------------
+
+This product is licensed under the Apache License 2.0. The following
+third-party items are NOT distributed with this product and are NOT covered
+by the Apache License 2.0. Users obtain them separately and must comply with
+their respective licenses.
+
+1. sing-box (https://github.com/SagerNet/sing-box)
+   License: GNU General Public License v3.0 or later (GPL-3.0-or-later),
+   with the following additional term: no derivative work may use the name
+   "sing-box" or imply association with it without prior consent.
+   Usage: AppSplit generates a configuration for the sing-box engine and
+   launches the user's own copy of it. No sing-box binary or source is
+   included in this repository.
+
+2. MetaCubeX/meta-rules-dat (https://github.com/MetaCubeX/meta-rules-dat)
+   License: GNU General Public License v3.0 (GPL-3.0).
+   Usage: network-split/prepare.py downloads the geosite/ meta.json,
+   google.json and github.json files from a pinned upstream commit
+   (3253738d2a21592cad028926f691a98db37dde92) at run time, verifies their
+   sha256 digests, and caches them under network-split/vendor/ (ignored by
+   git). No snapshot file from this project is distributed with this product.
+
+3. Third-party IP / geolocation / DNS diagnostic services used by
+   network-split/Check-DualIp.ps1:
+   - ipqs.1ms.dog (https://ipqs.1ms.dog)
+   - ping0.cc (https://ping0.cc)
+   - Cloudflare DoH (https://1.1.1.1/dns-query) - DNS fallback resolution
+   - ip-api.com (http://ip-api.com) - plain HTTP fallback geolocation
+   - ipwho.is (https://ipwho.is) - fallback geolocation
+   - api.ipquery.io (https://api.ipquery.io) - fallback IP reputation
+   These are unofficial or external services not affiliated with this project.
+   They observe the querying exit IP (and, for DoH, the queried hostname) and
+   may be rate-limited, changed, or unavailable at any time. They are optional
+   diagnostics only; core split routing does not depend on them.
+
+4. Windows, PowerShell, .NET and WPF are products of Microsoft Corporation.
+   TrafficWidget targets the .NET 10 Windows Desktop runtime and is built
+   with the .NET SDK; neither is redistributed with this product.

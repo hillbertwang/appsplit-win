@@ -1,0 +1,26 @@
+# Local generated configs & secrets (never commit)
+network-split/split.json
+network-split/preflight.json
+network-split/settings.json
+network-split/rules.local.json
+
+# Runtime state, logs, backups, and downloaded third-party binaries
+network-split/state/
+network-split/vendor/
+
+# TrafficWidget local user data & build outputs
+traffic-widget/data/
+traffic-widget/dist/
+**/bin/
+**/obj/
+
+# Python / IDE / temp artifacts
+**/__pycache__/
+*.pyc
+*.pyo
+*.log
+*.tmp
+.vs/
+.vscode/
+.DS_Store
+Thumbs.db
