@@ -32,7 +32,7 @@ report problems.
   shown in the terminal only and are never written to disk. TrafficWidget displays
   per-connection domains in memory only, and `traffic-widget/data/history.json`
   stores per-day aggregated byte counts only. Two optional local diagnostic files
-  under `network-split/state/` (git-ignored, never uploaded) do persist limited
+  under `network-split/state/` (git-ignored, must not be uploaded) do persist limited
   connection metadata: `state/wifi-traffic-alerts.jsonl` (process path, domain,
   connection ID and byte counts when a 100 MB alert fires) and
   `state/verification.json` (process path, host, outbound chain and byte counts
